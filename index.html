@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clintons Dreamer</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+padding:40px;
+background:#f4f4f4;
+}
+
+textarea{
+width:400px;
+height:120px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+cursor:pointer;
+}
+
+img{
+margin-top:20px;
+width:500px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Clintons Dreamer</h1>
+
+<p>Describe your dream house</p>
+
+<textarea id="dream"></textarea>
+
+<br><br>
+
+<button onclick="generateDream()">Generate Dream</button>
+
+<br>
+
+<img id="result"/>
+
+<script>
+
+async function generateDream(){
+
+let dream = document.getElementById("dream").value;
+
+let response = await fetch("/api/generate",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({dream})
+})
+
+let data = await response.json();
+
+document.getElementById("result").src=data.image;
+
+}
+
+</script>
+
+</body>
+</html>
